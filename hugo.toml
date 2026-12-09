@@ -21,8 +21,8 @@ theme = "PaperMod"
 
     [[params.profileMode.buttons]]
       name = "Work Samples"
-      url = "/samples/"
+      url = "samples/"
 
     [[params.profileMode.buttons]]
       name = "About Me"
-      url = "/about/"
+      url = "about/"
