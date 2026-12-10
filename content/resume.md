@@ -138,7 +138,7 @@ Experienced in structured authoring, DITA/XML, documentation governance, technic
 
 
 
-*July 2025 â€“ Present*
+*July 2025 - Present*
 
 
 
@@ -174,7 +174,7 @@ Experienced in structured authoring, DITA/XML, documentation governance, technic
 
 
 
-*April 2024 â€“ May 2025*
+*April 2024 - May 2025*
 
 
 
@@ -208,7 +208,7 @@ Experienced in structured authoring, DITA/XML, documentation governance, technic
 
 
 
-*October 2022 â€“ March 2024*
+*October 2022 - March 2024*
 
 
 
@@ -240,7 +240,7 @@ Experienced in structured authoring, DITA/XML, documentation governance, technic
 
 
 
-*October 2018 â€“ October 2022*
+*October 2018 - October 2022*
 
 
 
@@ -300,7 +300,7 @@ Experienced in structured authoring, DITA/XML, documentation governance, technic
 
 
 
-**Bachelor of Engineering (B.E.) â€“ Aeronautical Engineering**
+**Bachelor of Engineering (B.E.) - Aeronautical Engineering**
 
 
 
