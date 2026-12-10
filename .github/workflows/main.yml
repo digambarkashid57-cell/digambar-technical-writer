@@ -38,7 +38,9 @@ jobs:
           extended: true
 
       - name: Build
-        run: hugo --minify --baseURL "https://digambarkashid57-cell.github.io/digambar-technical-writer/"
+        run: |
+          rm -rf public resources/_gen
+          hugo --gc --minify --cleanDestinationDir --environment production --baseURL "https://digambarkashid57-cell.github.io/digambar-technical-writer/"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v4
