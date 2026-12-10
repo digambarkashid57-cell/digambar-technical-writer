@@ -1,36 +1,25 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
-    <title>Digambar Kashid | Senior Technical Writer</title>
-    <link>http://localhost:1313/</link>
-    <description>Recent content on Digambar Kashid | Senior Technical Writer</description>
+    <title>Digambar Kashid</title>
+    <link>http://localhost:1313/digambar-technical-writer/</link>
+    <description>Recent content on Digambar Kashid</description>
     <generator>Hugo</generator>
     <language>en-us</language>
     <lastBuildDate>Mon, 01 Jan 0001 00:00:00 +0000</lastBuildDate>
-    <atom:link href="http://localhost:1313/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="http://localhost:1313/digambar-technical-writer/index.xml" rel="self" type="application/rss+xml" />
     <item>
-      <title></title>
-      <link>http://localhost:1313/resume/</link>
+      <title>ABC Software Installation Guide</title>
+      <link>http://localhost:1313/digambar-technical-writer/samples/abc-installation-guide/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/resume/</guid>
-      <description>&lt;p&gt;-&amp;ndash;&lt;/p&gt;
-&lt;p&gt;title: &amp;ldquo;Resume&amp;rdquo;&lt;/p&gt;
-&lt;p&gt;description: &amp;ldquo;Professional profile and experience of Digambar Kashid&amp;rdquo;&lt;/p&gt;
-&lt;p&gt;ShowToc: true&lt;/p&gt;
-&lt;p&gt;-&amp;ndash;&lt;/p&gt;
-&lt;p&gt;# Digambar Kashid&lt;/p&gt;
-&lt;p&gt;**Senior Technical Writer | Developer Documentation | Docs-as-Code**&lt;/p&gt;
-&lt;p&gt;Pune, Maharashtra, India&lt;/p&gt;
-&lt;p&gt;[Download My Resume (PDF)](/files/Digambar_Kashid_Resume.pdf)&lt;/p&gt;
-&lt;p&gt;-&amp;ndash;&lt;/p&gt;
-&lt;p&gt;## Professional Summary&lt;/p&gt;
-&lt;p&gt;Senior Technical Writer with 8 years of experience in SaaS and enterprise software environments. Experienced in developing user manuals, product documentation, server guides, training materials, onboarding guides, release notes, API documentation, and developer content.&lt;/p&gt;</description>
+      <guid>http://localhost:1313/digambar-technical-writer/samples/abc-installation-guide/</guid>
+      <description>Install ABC Software and learn how to get started.</description>
     </item>
     <item>
       <title></title>
-      <link>http://localhost:1313/samples/gems-onboarding/</link>
+      <link>http://localhost:1313/digambar-technical-writer/samples/gems-onboarding/</link>
       <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
-      <guid>http://localhost:1313/samples/gems-onboarding/</guid>
+      <guid>http://localhost:1313/digambar-technical-writer/samples/gems-onboarding/</guid>
       <description>&lt;p&gt;-&amp;ndash;&lt;/p&gt;
 &lt;p&gt;title: &amp;ldquo;GEMS Developer Onboarding Guide&amp;rdquo;&lt;/p&gt;
 &lt;p&gt;description: &amp;ldquo;Developer onboarding documentation for Generic ETL Microservices&amp;rdquo;&lt;/p&gt;
@@ -47,6 +36,13 @@
 &lt;p&gt;- Frequently asked questions&lt;/p&gt;
 &lt;p&gt;- Developer-focused content&lt;/p&gt;
 &lt;p&gt;## My Contribution&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>Senior Technical Writer</title>
+      <link>http://localhost:1313/digambar-technical-writer/resume/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>http://localhost:1313/digambar-technical-writer/resume/</guid>
+      <description>Professional profile and experience of Digambar Kashid</description>
     </item>
   </channel>
 </rss>
