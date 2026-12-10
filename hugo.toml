@@ -1,28 +1,85 @@
+
 baseURL = "https://digambarkashid57-cell.github.io/digambar-technical-writer/"
 languageCode = "en-us"
-title = "Digambar Kashid | Senior Technical Writer"
+title = "Digambar Kashid"
 theme = "PaperMod"
 
 [params]
-  env = "development"
-  title = "Digambar Kashid"
-  description = "Senior Technical Writer | Developer Documentation | Docs-as-Code"
-  author = "Digambar Kashid"
-
+  defaultTheme = "auto"
+  disableThemeToggle = false
   ShowReadingTime = true
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
-  ShowPostNavLinks = true
+  ShowToc = true
 
-  [params.profileMode]
-    enabled = true
-    title = "Digambar Kashid"
-    subtitle = "Senior Technical Writer | Developer Documentation | Docs-as-Code"
+[params.profileMode]
+  enabled = true
+  title = "Digambar Kashid"
+  subtitle = "Senior Technical Writer with 8 years of experience in enterprise software documentation, API and SDK documentation, Docs-as-Code, and documentation governance."
+  imageUrl = "images/profile.jpeg"
+  imageTitle = "Digambar Kashid"
+  imageWidth = 160
+  imageHeight = 160
 
-    [[params.profileMode.buttons]]
-      name = "Work Samples"
-      url = "samples/"
+  [[params.profileMode.buttons]]
+    name = "📄 View Resume"
+    url = "resume/"
 
-    [[params.profileMode.buttons]]
-      name = "About Me"
-      url = "about/"
+  [[params.profileMode.buttons]]
+    name = "📚 Work Samples"
+    url = "samples/"
+
+  [[params.profileMode.buttons]]
+    name = "💻 API Docs"
+    url = "api-docs/"
+
+  [[params.profileMode.buttons]]
+    name = "👤 About Me"
+    url = "about/"
+
+[[params.socialIcons]]
+  name = "linkedin"
+  url = "https://linkedin.com/in/digambar-kashid-5753aa146/"
+
+[[params.socialIcons]]
+  name = "github"
+  url = "https://github.com/digambarkashid57-cell"
+
+[[params.socialIcons]]
+  name = "email"
+  url = "mailto:digambarkashid57@gmail.com"
+
+[[menu.main]]
+  name = "Home"
+  url = "/"
+  weight = 10
+
+[[menu.main]]
+  name = "Samples"
+  url = "samples/"
+  weight = 20
+
+[[menu.main]]
+  name = "API Docs"
+  url = "api-docs/"
+  weight = 30
+
+[[menu.main]]
+  name = "Projects"
+  url = "projects/"
+  weight = 40
+
+[[menu.main]]
+  name = "Resume"
+  url = "resume/"
+  weight = 50
+
+[[menu.main]]
+  name = "About"
+  url = "about/"
+  weight = 60
+
+[[menu.main]]
+  name = "Blogs"
+  url = "blogs/"
+  weight = 70

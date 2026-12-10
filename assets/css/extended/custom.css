@@ -1,0 +1,89 @@
+
+:root {
+    --nav-width: 1280px;
+    --main-width: 1000px;
+}
+
+/* Header */
+.logo a {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+/* Navigation menu */
+#menu a {
+    font-size: 17px;
+}
+
+/* Profile photograph */
+.profile img {
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Profile heading */
+.profile .profile_inner h1 {
+    font-size: 40px;
+    font-weight: 700;
+    margin-top: 20px;
+}
+
+/* Professional summary */
+.profile .profile_inner > span {
+    display: block;
+    max-width: 800px;
+    margin: 16px auto;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+/* Social media icons */
+.social-icons a svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* Navigation buttons */
+.profile .buttons {
+    max-width: 480px;
+    margin: 20px auto;
+}
+
+.profile .button {
+    border-radius: 10px;
+    font-size: 18px;
+    transition: transform 0.2s ease;
+}
+
+.profile .button:hover {
+    transform: translateY(-3px);
+}
+
+/* Mobile responsiveness */
+@media screen and (max-width: 768px) {
+    .profile .profile_inner h1 {
+        font-size: 30px;
+    }
+
+    .profile .profile_inner > span {
+        font-size: 16px;
+    }
+
+    .profile .button {
+        font-size: 15px;
+    }
+}
+/* Professional profile photograph */
+.profile .profile_inner img {
+    display: block;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 15px;
+    border: 3px solid var(--border);
+}
+
+.profile .profile_inner::before {
+    content: none;
+}
