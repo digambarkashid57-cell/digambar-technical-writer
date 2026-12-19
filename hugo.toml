@@ -1,6 +1,6 @@
 
 baseURL = "https://digambarkashid57-cell.github.io/digambar-technical-writer/"
-languageCode = "en-us"
+locale = "en-us"
 title = "Digambar Kashid"
 theme = "PaperMod"
 
@@ -83,3 +83,11 @@ theme = "PaperMod"
   name = "Blogs"
   url = "blogs/"
   weight = 70
+
+[[menu.main]]
+  name = "Release Notes"
+  url = "release-notes/"
+  weight = 35
+
+[markup.goldmark.extensions]
+  table = true
