@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" role="img" aria-labelledby="title desc">
+  <title id="title">REST API request and response architecture</title>
+  <desc id="desc">A developer uses Postman, which resolves environment variables and sends an HTTPS request to JSONPlaceholder. The API returns an HTTP status and JSON body for validation. Mock resource writes do not persist.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#475569"/></marker>
+    <style>text{font-family:Arial,Helvetica,sans-serif;fill:#172b4d}.label{font-size:22px;font-weight:bold}.detail{font-size:17px;fill:#475569}.line{fill:none;stroke:#475569;stroke-width:2.5;marker-end:url(#arrow)}.edge{font-size:17px;font-weight:bold}</style>
+  </defs>
+  <rect x="0" y="0" width="980" height="620" rx="18" fill="#fff"/>
+  <text x="490" y="42" text-anchor="middle" font-size="27" font-weight="bold">REST API request and response flow</text>
+  <rect x="315" y="70" width="350" height="72" rx="12" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+  <text x="490" y="101" class="label" text-anchor="middle">Developer / QA engineer</text>
+  <text x="490" y="125" class="detail" text-anchor="middle">Select and send a request</text>
+  <path d="M490 142 V177" class="line"/>
+  <rect x="265" y="180" width="450" height="100" rx="12" fill="#fff3e8" stroke="#c2410c" stroke-width="2"/>
+  <text x="490" y="211" class="label" text-anchor="middle">Postman</text>
+  <text x="490" y="237" class="detail" text-anchor="middle">Collection • environment variables • headers</text>
+  <text x="490" y="261" class="detail" text-anchor="middle">Post-response assertions</text>
+  <path d="M380 280 V389" class="line"/>
+  <path d="M600 389 V280" class="line"/>
+  <text x="359" y="315" class="edge" text-anchor="end">HTTPS request</text>
+  <text x="359" y="339" class="detail" text-anchor="end">Method, URL, headers</text>
+  <text x="359" y="362" class="detail" text-anchor="end">Optional JSON body</text>
+  <text x="621" y="315" class="edge">HTTP response</text>
+  <text x="621" y="339" class="detail">Status code, headers</text>
+  <text x="621" y="362" class="detail">JSON response body</text>
+  <rect x="265" y="392" width="450" height="72" rx="12" fill="#eaf3ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="490" y="422" class="label" text-anchor="middle">JSONPlaceholder REST API</text>
+  <text x="490" y="448" class="detail" text-anchor="middle">Public mock API · no authentication</text>
+  <path d="M490 464 V499" class="line"/>
+  <rect x="265" y="502" width="450" height="73" rx="12" fill="#e8f6f3" stroke="#0f766e" stroke-width="2"/>
+  <text x="490" y="532" class="label" text-anchor="middle">Mock resources</text>
+  <text x="490" y="558" class="detail" text-anchor="middle">Posts · simulated writes do not persist</text>
+  <text x="490" y="602" text-anchor="middle" font-size="14" fill="#64748b">Illustrative conceptual architecture • Portfolio sample</text>
+</svg>

@@ -1,0 +1,439 @@
+{
+  "info": {
+    "_postman_id": "cabdb8a9-654e-4692-8fa8-ebbda45ed1e9",
+    "name": "Sample REST API Collection",
+    "description": "Portfolio sample by Digambar Kashid. JSONPlaceholder public mock API; writes do not persist. Automated tests have not been executed against the live service.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "noauth"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "https://jsonplaceholder.typicode.com",
+      "type": "string"
+    },
+    {
+      "key": "post_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "pm.test(\"Response Content-Type contains JSON\", function () {",
+          "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/application\\/json/i);",
+          "});"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "List posts",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/posts",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Retrieve all mock posts."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is a nonempty array of posts\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.be.an(\"array\").that.is.not.empty;",
+              "    data.forEach(function (post) {",
+              "        pm.expect(post.id).to.be.a(\"number\");",
+              "        pm.expect(post.userId).to.be.a(\"number\");",
+              "        pm.expect(post.title).to.be.a(\"string\");",
+              "        pm.expect(post.body).to.be.a(\"string\");",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Get post by ID",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/posts/{{post_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts",
+            "{{post_id}}"
+          ]
+        },
+        "description": "Retrieve the configured existing post."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"ID matches requested post\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.eql(Number(pm.variables.get(\"post_id\")));",
+              "});",
+              "",
+              "pm.test(\"Post fields have expected types\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.be.a(\"number\");",
+              "    pm.expect(data.userId).to.be.a(\"number\");",
+              "    pm.expect(data.title).to.be.a(\"string\");",
+              "    pm.expect(data.body).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Filter posts by user",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/posts?userId={{user_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts"
+          ],
+          "query": [
+            {
+              "key": "userId",
+              "value": "{{user_id}}"
+            }
+          ]
+        },
+        "description": "Filter posts by userId."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"All posts belong to selected user\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data).to.be.an(\"array\").that.is.not.empty;",
+              "    data.forEach(function (post) {",
+              "        pm.expect(post.userId).to.eql(Number(pm.variables.get(\"user_id\")));",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Create post",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/posts",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Simulated create; returned ID is not persisted.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Developer Onboarding\",\n  \"body\": \"Sample API documentation using Postman.\",\n  \"userId\": {{user_id}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 201\", function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "",
+              "pm.test(\"Post fields have expected types\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.be.a(\"number\");",
+              "    pm.expect(data.userId).to.be.a(\"number\");",
+              "    pm.expect(data.title).to.be.a(\"string\");",
+              "    pm.expect(data.body).to.be.a(\"string\");",
+              "});",
+              "",
+              "pm.test(\"Response echoes submitted fields\", function () {",
+              "    const data = pm.response.json();",
+              "    const sent = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "    pm.expect(data.title).to.eql(sent.title);",
+              "    pm.expect(data.body).to.eql(sent.body);",
+              "    pm.expect(data.userId).to.eql(sent.userId);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Replace post",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/posts/{{post_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts",
+            "{{post_id}}"
+          ]
+        },
+        "description": "Simulated full replacement of an existing post.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"id\": {{post_id}},\n  \"title\": \"Updated Developer Guide\",\n  \"body\": \"Updated technical documentation.\",\n  \"userId\": {{user_id}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"ID matches requested post\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.eql(Number(pm.variables.get(\"post_id\")));",
+              "});",
+              "",
+              "pm.test(\"Response echoes submitted fields\", function () {",
+              "    const data = pm.response.json();",
+              "    const sent = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "    pm.expect(data.id).to.eql(sent.id);",
+              "    pm.expect(data.title).to.eql(sent.title);",
+              "    pm.expect(data.body).to.eql(sent.body);",
+              "    pm.expect(data.userId).to.eql(sent.userId);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Patch post title",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/posts/{{post_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts",
+            "{{post_id}}"
+          ]
+        },
+        "description": "Simulated partial update; unchanged fields retain their types.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Updated API Developer Guide\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"ID matches requested post\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.eql(Number(pm.variables.get(\"post_id\")));",
+              "});",
+              "",
+              "pm.test(\"Post fields have expected types\", function () {",
+              "    const data = pm.response.json();",
+              "    pm.expect(data.id).to.be.a(\"number\");",
+              "    pm.expect(data.userId).to.be.a(\"number\");",
+              "    pm.expect(data.title).to.be.a(\"string\");",
+              "    pm.expect(data.body).to.be.a(\"string\");",
+              "});",
+              "",
+              "pm.test(\"Response echoes submitted fields\", function () {",
+              "    const data = pm.response.json();",
+              "    const sent = JSON.parse(pm.variables.replaceIn(pm.request.body.raw));",
+              "    pm.expect(data.title).to.eql(sent.title);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    },
+    {
+      "name": "Delete post",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/posts/{{post_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "posts",
+            "{{post_id}}"
+          ]
+        },
+        "description": "Simulated deletion; original resource remains available."
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response is an empty JSON object\", function () {",
+              "    pm.expect(pm.response.json()).to.deep.equal({});",
+              "});"
+            ]
+          }
+        }
+      ],
+      "response": []
+    }
+  ]
+}
